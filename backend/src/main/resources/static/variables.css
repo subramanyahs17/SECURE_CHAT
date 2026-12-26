@@ -1,0 +1,74 @@
+/* ==================================================
+   DESIGN SYSTEM VARIABLES - LIGHT & DARK THEMES
+   ================================================== */
+:root {
+    /* Color Palette - Light Theme */
+    --bg-primary: #f4f6fb;
+    --bg-secondary: #ffffff;
+    --bg-card: rgba(255, 255, 255, 0.85);
+    --bg-input: #f0f3f9;
+    --bg-hover: #e8ecf4;
+    
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --text-muted: #94a3b8;
+    
+    --accent-primary: #4f46e5;
+    --accent-primary-hover: #4338ca;
+    --accent-gradient: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+    --accent-gradient-hover: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+    
+    --bubble-outgoing: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+    --bubble-outgoing-text: #ffffff;
+    --bubble-incoming: #ffffff;
+    --bubble-incoming-text: #1e293b;
+    
+    --status-online: #10b981;
+    --status-offline: #94a3b8;
+    --status-online-glow: rgba(16, 185, 129, 0.3);
+    
+    --border-color: #e2e8f0;
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.12);
+    
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-full: 9999px;
+    
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.25s ease;
+}
+
+[data-theme="dark"] {
+    /* Color Palette - Dark Theme */
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-card: rgba(30, 41, 59, 0.85);
+    --bg-input: #334155;
+    --bg-hover: #334155;
+    
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    
+    --accent-primary: #6366f1;
+    --accent-primary-hover: #818cf8;
+    --accent-gradient: linear-gradient(135deg, #6366f1 0%, #818cf8 100%);
+    
+    --bubble-outgoing: linear-gradient(135deg, #6366f1 0%, #3b82f6 100%);
+    --bubble-outgoing-text: #ffffff;
+    --bubble-incoming: #334155;
+    --bubble-incoming-text: #f8fafc;
+    
+    --status-online: #34d399;
+    --status-offline: #64748b;
+    --status-online-glow: rgba(52, 211, 153, 0.35);
+    
+    --border-color: #334155;
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.4);
+}

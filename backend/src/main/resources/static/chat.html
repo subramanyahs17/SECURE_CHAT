@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureChat Dashboard</title>
+    
+    <!-- Custom CSS Modules -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/chat.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <div class="chat-app">
+        <!-- Top Navigation Bar -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-icon">🔒</div>
+                <div class="brand-title">SecureChat</div>
+            </div>
+
+            <div class="header-controls">
+                <button class="theme-toggle-btn" onclick="toggleTheme()">
+                    <span id="theme-icon">☀️</span>
+                    <span id="theme-text">Light Mode</span>
+                </button>
+
+                <div class="user-profile-badge">
+                    <span>🟢</span>
+                    <span id="current-user-display">Loading...</span>
+                </div>
+
+                <button class="btn-logout" id="btn-logout">Logout</button>
+            </div>
+        </header>
+
+        <!-- Main Workspace Body -->
+        <div class="chat-body">
+            
+            <!-- Left Users Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2 class="sidebar-title">Users</h2>
+                </div>
+                <div id="user-list" class="user-list">
+                    <!-- User list items injected dynamically via users.js -->
+                </div>
+            </aside>
+
+            <!-- Right Active Conversation Main Panel -->
+            <main class="chat-main">
+                
+                <!-- Initial Empty State (When no user selected) -->
+                <div id="empty-state" class="empty-chat-state">
+                    <div class="empty-chat-icon">💬</div>
+                    <h3>Select a contact to start secure chatting</h3>
+                    <p style="font-size: 13px; color: var(--text-muted);">
+                        End-to-End AES-GCM Encrypted Messaging
+                    </p>
+                </div>
+
+                <!-- Active Chat Panel -->
+                <div id="active-chat-view" style="display: none; flex-direction: column; height: 100%;">
+                    
+                    <!-- Active Chat Header -->
+                    <div class="conversation-header">
+                        <div class="active-user-details">
+                            <h3 id="active-user-name" style="font-size: 16px; font-weight: 700;">Chatting...</h3>
+                            <span id="active-user-status" style="font-size: 13px; color: var(--text-secondary);">🟢 Online</span>
+                            <span id="typing-indicator" class="typing-indicator">is typing...</span>
+                        </div>
+                    </div>
+
+                    <!-- Scrollable Message Bubble Area -->
+                    <div id="message-area" class="message-area">
+                        <!-- Message bubbles rendered dynamically via chat.js -->
+                    </div>
+
+                    <!-- Bottom Message Input Controls -->
+                    <div class="message-input-container">
+                        <input 
+                            type="text" 
+                            id="message-input" 
+                            class="chat-input" 
+                            placeholder="Type a message..." 
+                            autocomplete="off"
+                        />
+                        <button id="btn-send-message" class="btn-send" title="Send Message">➤</button>
+                    </div>
+
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- JS Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/websocket.js"></script>
+    <script src="js/users.js"></script>
+    <script src="js/chat.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+
+            const savedUserStr = sessionStorage.getItem('secure_chat_user') || localStorage.getItem('secure_chat_user');
+            if (!savedUserStr) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const currentUser = JSON.parse(savedUserStr);
+            document.getElementById('current-user-display').textContent = currentUser.username;
+
+            // Connect WebSocket Engine
+            wsClient.connect(currentUser);
+
+            // Load Users Sidebar
+            loadUsers(currentUser.id);
+
+            // Handle Incoming WebSocket Frames
+            wsClient.on('onFrame', (frame) => {
+                if (frame.type === 'USER_STATUS') {
+                    updateUserStatusInSidebar(frame.senderId, frame.userStatus);
+                } else if (frame.type === 'CHAT_MESSAGE') {
+                    handleIncomingChatMessage(frame);
+                } else if (frame.type === 'TYPING') {
+                    showTypingIndicator(frame.senderId, frame.isTyping);
+                }
+            });
+
+            // Input Event Listeners
+            const sendBtn = document.getElementById('btn-send-message');
+            const messageInput = document.getElementById('message-input');
+
+            sendBtn.addEventListener('click', sendChatMessage);
+            
+            messageInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    sendChatMessage();
+                } else {
+                    handleTypingInput();
+                }
+            });
+
+            // Reload the open chat when you come back to this tab (friend's messages appear)
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible' && currentConversationId) {
+                    loadConversationMessages(currentConversationId);
+                }
+            });
+            document.getElementById('btn-logout').addEventListener('click', async () => {
+                try {
+                    await fetch(`/api/users/logout/${currentUser.id}`, { method: 'POST' });
+                } catch (e) {}
+                sessionStorage.removeItem('secure_chat_user');
+                localStorage.removeItem('secure_chat_user');
+                window.location.href = 'login.html';
+            });
+        });
+    </script>
+</body>
+</html>

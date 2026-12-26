@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SecureChat Application</title>
+    
+    <!-- Custom CSS Modules -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-card">
+            
+            <div class="login-header">
+                <div class="logo-badge">🔒</div>
+                <h1 class="login-title">SECURE CHAT</h1>
+                <p class="login-subtitle">Welcome to SecureChat Application</p>
+            </div>
+
+            <div id="error-banner" class="error-banner"></div>
+
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="username-input" class="form-label">Enter your name</label>
+                    <input 
+                        type="text" 
+                        id="username-input" 
+                        class="form-input" 
+                        placeholder="e.g. Rajath, Harish, Rahul, Akash" 
+                        required 
+                        autocomplete="off" 
+                        autofocus
+                    />
+                </div>
+
+                <button type="submit" id="btn-join" class="btn-primary">
+                    [ JOIN CHAT ]
+                </button>
+            </form>
+
+            <div style="margin-top: 24px;">
+                <button type="button" class="theme-toggle-btn" onclick="toggleTheme()" style="margin: 0 auto;">
+                    <span id="theme-icon">☀️</span>
+                    <span id="theme-text">Light Mode</span>
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JS Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>
